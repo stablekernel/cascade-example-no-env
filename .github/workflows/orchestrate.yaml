@@ -40,10 +40,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.4-rc.0
+          version: v1.3.0-rc.0
       - name: Run Setup
         id: setup
         run: |
@@ -101,10 +101,10 @@ jobs:
             echo "_No outputs produced_" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.4-rc.0
+          version: v1.3.0-rc.0
       - name: Generate Changelog
         id: changelog
         env:
@@ -137,6 +137,7 @@ jobs:
           HEAD_SHA: ${{ needs.setup.outputs.head_sha }}
           VERSION: ${{ needs.setup.outputs.version }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' }}
+          BUILD_RESULT_LIB: ${{ needs.build-lib.result }}
         run: |
           MANIFEST_FILE=".github/manifest.yaml"
           MANIFEST_KEY="ci"
@@ -156,6 +157,11 @@ jobs:
             yq eval -i ".$MANIFEST_KEY.state.prerelease.version = \"$VERSION\"" "$MANIFEST_FILE"
             yq eval -i ".$MANIFEST_KEY.state.prerelease.committed_at = \"$TIMESTAMP\"" "$MANIFEST_FILE"
             yq eval -i ".$MANIFEST_KEY.state.prerelease.committed_by = \"${{ github.actor }}\"" "$MANIFEST_FILE"
+            if [[ "$BUILD_RESULT_LIB" == "success" ]]; then
+              yq eval -i ".$MANIFEST_KEY.state.prerelease.builds.lib.sha = \"$HEAD_SHA\"" "$MANIFEST_FILE"
+              yq eval -i ".$MANIFEST_KEY.state.prerelease.builds.lib.successful_sha = \"$HEAD_SHA\"" "$MANIFEST_FILE"
+              yq eval -i "del(.$MANIFEST_KEY.state.prerelease.builds.lib.artifact_id)" "$MANIFEST_FILE"
+            fi
           }
           
           if [[ "$DRY_RUN" == "true" ]]; then

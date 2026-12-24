@@ -4,8 +4,8 @@ ci:
     trunk_branch: main
     triggers:
       - src/**
-    cli_version: v1.2.4-rc.0
-    cli_version_sha: 38411f50f9b8b768f8706a0d1522077eee91fadf
+    cli_version: v1.3.0-rc.0
+    cli_version_sha: cca093a2a469f0e7c27f29e5ece65337784a11fd
     tag_grammar:
       prefix: rel-
     state_token: ${{ secrets.CASCADE_STATE_TOKEN }}

@@ -19,11 +19,11 @@ ci:
       contributors: true
   state:
     prerelease:
-      sha: 556d1f9ba2c09f8c9fe534a6f19a8c9946cc97d8
+      sha: cda34ce6fc8e315a72cbdee23ef0be10c0f2aa66
       version: rel-0.1.0-rc.0
-      committed_at: "2026-12-28T06:49:27Z"
+      committed_at: "2026-12-28T15:23:20Z"
       committed_by: joshua-temple
       builds:
         lib:
-          sha: 556d1f9ba2c09f8c9fe534a6f19a8c9946cc97d8
-          successful_sha: 556d1f9ba2c09f8c9fe534a6f19a8c9946cc97d8
+          sha: cda34ce6fc8e315a72cbdee23ef0be10c0f2aa66
+          successful_sha: cda34ce6fc8e315a72cbdee23ef0be10c0f2aa66
